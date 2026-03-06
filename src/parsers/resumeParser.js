@@ -6,7 +6,7 @@
 const { extractName, extractEmail, extractPhone, extractSalary, extractYearsOfExperience } = require('../utils/extractors');
 const { normalizeSkill, isKnownSkill } = require('../utils/skillDatabase');
 const fs = require('fs');
-const pdfParse = require('pdf-parse');
+const pdfParse = () => import('pdf-parse');
 
 /**
  * Extract text from PDF buffer
@@ -15,7 +15,7 @@ const pdfParse = require('pdf-parse');
  */
 async function extractTextFromPDF(pdfBuffer) {
   try {
-    const data = await pdfParse(pdfBuffer);
+        const data = await (await pdfParse())(pdfBuffer);
     return data.text;
   } catch (error) {
     throw new Error('Failed to parse PDF: ' + error.message);
